@@ -1,10 +1,3 @@
-/**
-     * =========================================================================
-     * KONFIGURASI MEDIA & FOTO PORTFOLIO (SIAP HOSTING NETLIFY)
-     * Letakkan folder "assets/" sejajar dengan file "index.html", lalu isi
-     * dengan file foto sesuai daftar path di bawah ini.
-     * =========================================================================
-     */
     const PORTFOLIO_MEDIA = {
       // 1. Foto Profil Utama pada Hero Section (disarankan rasio portrait 4:5)
       profilePhoto: "assets/foto-faris.jpg",
@@ -72,7 +65,7 @@
       pklPhotoStack.innerHTML = photos.map((photo, idx) => `
         <div
           data-pkl-index="${idx}"
-          class="pkl-stack-card absolute inset-0 rounded-[24px] bg-[#F5F5F7] border border-black/[0.08] overflow-hidden cursor-pointer"
+          class="pkl-stack-card absolute inset-0 rounded-[24px] bg-[#1C1C1E] border border-white/[0.10] overflow-hidden cursor-pointer"
         >
           <img
             src="${photo.src}"
@@ -80,15 +73,15 @@
             class="w-full h-full object-cover object-center pointer-events-none"
             onerror="showMediaFallback(this)"
           />
-          <div class="media-fallback hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-[#F5F5F7]">
-            <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#86868B] mb-2.5">
+          <div class="media-fallback hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-[#1C1C1E]">
+            <div class="w-10 h-10 rounded-2xl bg-[#2C2C2E] border border-white/[0.10] flex items-center justify-center text-[#98989D] mb-2.5">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
               </svg>
             </div>
-            <p class="text-[12px] font-medium text-[#1D1D1F] mb-1">Foto PKL #${idx + 1}</p>
-            <code data-fallback-path class="text-[11px] text-[#86868B] bg-white px-2.5 py-0.5 rounded-full border border-black/[0.06]">
+            <p class="text-[12px] font-medium text-[#F5F5F7] mb-1">Foto PKL #${idx + 1}</p>
+            <code data-fallback-path class="text-[11px] text-[#98989D] bg-[#2C2C2E] px-2.5 py-0.5 rounded-full border border-white/[0.09]">
               ${photo.src}
             </code>
           </div>
@@ -126,21 +119,21 @@
           card.style.opacity = "1";
           card.style.filter = "blur(0px)";
           card.style.transform = "translate3d(0px, 0px, 0px) scale(1) rotate(0deg)";
-          card.style.boxShadow = "0 18px 40px -14px rgba(0, 0, 0, 0.14)";
+          card.style.boxShadow = "0 18px 40px -14px rgba(0, 0, 0, 0.7)";
         } else if (rel === 1) {
           // Foto kedua di belakang kanan dengan efek blur ~40%
           card.style.zIndex = "20";
           card.style.opacity = "0.78";
           card.style.filter = "blur(4px)";
           card.style.transform = "translate3d(16px, 10px, 0px) scale(0.93) rotate(3deg)";
-          card.style.boxShadow = "0 10px 24px -10px rgba(0, 0, 0, 0.08)";
+          card.style.boxShadow = "0 10px 24px -10px rgba(0, 0, 0, 0.55)";
         } else if (rel === 2) {
           // Foto ketiga di belakang kiri dengan efek blur ~40%
           card.style.zIndex = "10";
           card.style.opacity = "0.64";
           card.style.filter = "blur(4.8px)";
           card.style.transform = "translate3d(-15px, 17px, 0px) scale(0.87) rotate(-3deg)";
-          card.style.boxShadow = "0 8px 20px -10px rgba(0, 0, 0, 0.06)";
+          card.style.boxShadow = "0 8px 20px -10px rgba(0, 0, 0, 0.45)";
         } else {
           // Foto sisa tertumpuk rapi di lapisan terdalam
           card.style.zIndex = "5";
@@ -296,38 +289,38 @@
           tabindex="0"
           role="button"
           aria-label="Lihat detail proyek ${project.title}"
-          class="bento-card p-7 sm:p-8 flex flex-col justify-between cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1D1D1F]/20"
+          class="bento-card p-7 sm:p-8 flex flex-col justify-between cursor-pointer group focus:outline-none focus:ring-2 focus:ring-white/30"
         >
           <div>
             <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] font-medium text-[#424245]">
+              <span class="px-3 py-1 rounded-full bg-[#2C2C2E] border border-white/[0.10] text-[12px] font-medium text-[#C7C7CC]">
                 ${project.categoryLabel}
               </span>
-              <span class="w-8 h-8 rounded-full bg-white border border-black/[0.08] flex items-center justify-center text-[#86868B] group-hover:text-[#1D1D1F] group-hover:translate-x-0.5 transition-all">
+              <span class="w-8 h-8 rounded-full bg-[#2C2C2E] border border-white/[0.10] flex items-center justify-center text-[#98989D] group-hover:text-[#F5F5F7] group-hover:translate-x-0.5 transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                 </svg>
               </span>
             </div>
 
-            <h3 class="text-[20px] sm:text-[22px] font-bold tracking-apple-tight leading-[1.24] text-[#1D1D1F] mb-3">
+            <h3 class="text-[20px] sm:text-[22px] font-bold tracking-apple-tight leading-[1.24] text-[#F5F5F7] mb-3">
               ${project.title}
             </h3>
 
-            <p class="text-[14px] sm:text-[15px] leading-[1.6] text-[#424245] mb-6">
+            <p class="text-[14px] sm:text-[15px] leading-[1.6] text-[#C7C7CC] mb-6">
               ${project.summary}
             </p>
           </div>
 
-          <div class="pt-4 border-t border-black/[0.06] flex items-center justify-between gap-2">
+          <div class="pt-4 border-t border-white/[0.09] flex items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5">
               ${project.tools.slice(0, 3).map(tool => `
-                <span class="px-2.5 py-0.5 rounded-full bg-white/80 border border-black/[0.06] text-[11px] text-[#424245]">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#2C2C2E]/80 border border-white/[0.09] text-[11px] text-[#C7C7CC]">
                   ${tool}
                 </span>
               `).join("")}
             </div>
-            <span class="text-[12px] font-medium text-[#1D1D1F] shrink-0 group-hover:underline">
+            <span class="text-[12px] font-medium text-[#F5F5F7] shrink-0 group-hover:underline">
               Detail
             </span>
           </div>
@@ -390,14 +383,14 @@
       const highlightsEl = document.getElementById("modalHighlights");
       highlightsEl.innerHTML = project.highlights.map(item => `
         <li class="flex items-start gap-2.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#1D1D1F] mt-2 shrink-0"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#F5F5F7] mt-2 shrink-0"></span>
           <span class="leading-[1.55]">${item}</span>
         </li>
       `).join("");
 
       const toolsEl = document.getElementById("modalTools");
       toolsEl.innerHTML = project.tools.map(tool => `
-        <span class="px-3.5 py-1.5 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-[13px] font-medium text-[#1D1D1F]">
+        <span class="px-3.5 py-1.5 rounded-full bg-[#1C1C1E] border border-white/[0.10] text-[13px] font-medium text-[#F5F5F7]">
           ${tool}
         </span>
       `).join("");
