@@ -1,0 +1,167 @@
+/* Penegakan konsistensi font Helvetica di seluruh dokumen */
+    *, *::before, *::after {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Frosted Glass Header khas Apple */
+    .apple-glass-nav {
+      background-color: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* Kartu Bento Netral dengan transisi halus */
+    .bento-card {
+      background-color: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 24px;
+      transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .bento-card:hover {
+      background-color: #EFEFF2;
+      border-color: rgba(0, 0, 0, 0.14);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.06);
+    }
+
+    .bento-card-static {
+      background-color: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 24px;
+    }
+
+    /* Tombol Pill khas Apple */
+    .btn-apple-primary {
+      background-color: #1D1D1F;
+      color: #FFFFFF;
+      border-radius: 980px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-apple-primary:hover {
+      background-color: #333336;
+      transform: scale(1.015);
+    }
+
+    .btn-apple-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-apple-secondary {
+      background-color: transparent;
+      color: #1D1D1F;
+      border: 1px solid #D2D2D7;
+      border-radius: 980px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-apple-secondary:hover {
+      background-color: #F5F5F7;
+      border-color: #86868B;
+      transform: scale(1.015);
+    }
+
+    .btn-apple-secondary:active {
+      transform: scale(0.985);
+    }
+
+    /* Animasi Scroll-Reveal yang lembut */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Segmented Control Pill khas Apple */
+    .segmented-container {
+      background-color: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 980px;
+      padding: 4px;
+    }
+
+    .segmented-btn {
+      border-radius: 980px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .segmented-btn.active {
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .segmented-btn:not(.active) {
+      color: #424245;
+    }
+
+    .segmented-btn:not(.active):hover {
+      color: #1D1D1F;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background-color: rgba(29, 29, 31, 0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Sembunyikan scrollbar horizontal pada filter mobile namun tetap bisa digeser */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Transisi halus kartu foto PKL bertumpuk */
+    .pkl-stack-card {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, filter, opacity;
+    }
+
+    /* Efek fade lembut ke bawah pada foto kegiatan di dalam modal */
+    .modal-image-fade {
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 100%);
+    }
