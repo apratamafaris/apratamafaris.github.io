@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <title>Faris Alghazi Pratama — IT Support, Network & Systems</title>
+  <meta name="description" content="Portfolio pribadi Faris Alghazi Pratama — Siswa Teknik Komputer dan Jaringan (TKJ) dengan fokus pada IT Support, infrastruktur jaringan, administrasi server, dan troubleshooting." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Faris Alghazi Pratama — IT Support, Network &amp; Systems" />
+  <meta property="og:description" content="Portfolio teknis Faris Alghazi Pratama." />
+  <meta property="og:image" content="assets/foto-faris.jpg" />
+
+  <!-- Tailwind CSS -->  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#FFFFFF',
+              surface: '#F5F5F7',
+              hover: '#E8E8ED',
+              ink: '#1D1D1F',
+              secondary: '#424245',
+              muted: '#86868B',
+              border: '#D2D2D7',
+            }
+          },
+          letterSpacing: {
+            'apple-tight': '-0.025em',
+            'apple-display': '-0.032em',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Definisi awal handler fallback gambar agar selalu siap sebelum elemen <img> di-parse -->
+  <script>
+    window.showMediaFallback = function (imgElement) {
+      if (!imgElement) return;
+      imgElement.classList.add("hidden");
+      const container = imgElement.parentElement;
+      if (!container) return;
+      const fallbackEl = container.querySelector(".media-fallback");
+      if (fallbackEl) {
+        fallbackEl.classList.remove("hidden");
+      }
+    };
+  </script>
+</head>
+
+<body class="selection:bg-[#1D1D1F] selection:text-white">
+
+  <!-- =========================================================
+       1. NAVIGASI ATAS (STICKY FROSTED GLASS HEADER)
+  ========================================================== -->
+  <header class="apple-glass-nav fixed top-0 inset-x-0 z-40">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <!-- Identitas Kiri -->
+      <a href="#beranda" class="text-[17px] font-semibold tracking-apple-tight text-[#1D1D1F] hover:opacity-75 transition-opacity">
+        Faris Alghazi<span class="text-[#86868B]">.</span>
+      </a>
+
+      <!-- Tautan Navigasi Desktop -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-7 text-[13px] font-normal text-[#424245]">
+        <a href="#profil" class="hover:text-[#1D1D1F] transition-colors py-1">Profil</a>
+        <a href="#pengalaman" class="hover:text-[#1D1D1F] transition-colors py-1">Pengalaman</a>
+        <a href="#proyek" class="hover:text-[#1D1D1F] transition-colors py-1">Proyek</a>
+        <a href="#kompetensi" class="hover:text-[#1D1D1F] transition-colors py-1">Kompetensi</a>
+        <a href="#pendidikan" class="hover:text-[#1D1D1F] transition-colors py-1">Pendidikan</a>
+        <a href="#kontak" class="hover:text-[#1D1D1F] transition-colors py-1">Kontak</a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        class="md:hidden p-2 -mr-2 text-[#1D1D1F] hover:bg-[#F5F5F7] rounded-full transition-colors"
+      >
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-black/[0.08] px-6 py-5">
+      <nav class="flex flex-col space-y-3.5 text-[15px] font-medium text-[#1D1D1F]">
+        <a href="#profil" class="mobile-nav-link py-1.5 border-b border-black/[0.05]">Profil</a>
+        <a href="#pengalaman" class="mobile-nav-link py-1.5 border-b border-black/[0.05]">Pengalaman</a>
+        <a href="#proyek" class="mobile-nav-link py-1.5 border-b border-black/[0.05]">Proyek</a>
+        <a href="#kompetensi" class="mobile-nav-link py-1.5 border-b border-black/[0.05]">Kompetensi</a>
+        <a href="#pendidikan" class="mobile-nav-link py-1.5 border-b border-black/[0.05]">Pendidikan</a>
+        <a href="#kontak" class="mobile-nav-link py-1.5">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <!-- =========================================================
+         2. HERO SECTION (2 KOLOM ASIMETRIS: TEKS KIRI & FOTO KANAN)
+    ========================================================== -->
+    <section class="pt-28 pb-20 sm:pt-36 sm:pb-28 px-5 sm:px-8 max-w-[1120px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] items-center gap-12 lg:gap-12">
+        <!-- Kolom Kiri: Teks Utama -->
+        <div class="max-w-2xl">
+          <!-- Badge Kecil Netral -->
+          <div class="reveal-item inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] border border-black/[0.08] mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1D1D1F]"></span>
+            <span class="text-[11px] sm:text-[12px] font-semibold tracking-[0.06em] uppercase text-[#424245]">
+              IT SUPPORT • NETWORK &amp; SYSTEMS
+            </span>
+          </div>
+
+          <!-- Judul Utama Besar -->
+          <h1 class="reveal-item text-[40px] sm:text-[56px] lg:text-[62px] font-bold tracking-apple-display leading-[1.06] text-[#1D1D1F] mb-6">
+            Faris Alghazi Pratama
+          </h1>
+
+          <!-- Subjudul Ringkas -->
+          <p class="reveal-item text-[17px] sm:text-[20px] font-normal leading-[1.48] tracking-[-0.01em] text-[#424245] mb-6">
+            Siswa Teknik Komputer dan Jaringan (TKJ) dengan fokus pada IT Support, infrastruktur jaringan, administrasi server, dan pemecahan masalah perangkat keras maupun lunak secara sistematis.
+          </p>
+
+          <!-- Lokasi -->
+          <div class="reveal-item flex items-center gap-2 text-[14px] text-[#86868B] mb-9">
+            <svg class="w-4 h-4 text-[#86868B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>Banjaran, Kabupaten Bandung, Jawa Barat</span>
+          </div>
+
+          <!-- Tombol Aksi (CTA) + Salin Email Cepat -->
+          <div class="reveal-item flex flex-wrap items-center gap-3">
+            <a href="#proyek" class="btn-apple-primary px-6 py-3.5 text-[14px] sm:text-[15px] font-medium inline-flex items-center justify-center">
+              Lihat Proyek &amp; Lab
+            </a>
+            <a href="#kontak" class="btn-apple-secondary px-6 py-3.5 text-[14px] sm:text-[15px] font-medium inline-flex items-center justify-center">
+              Hubungi Saya
+            </a>
+            <button
+              type="button"
+              onclick="copyToClipboard('apratamafaris@gmail.com', 'Alamat email berhasil disalin')"
+              class="btn-apple-secondary px-5 py-3.5 text-[14px] font-normal text-[#424245] inline-flex items-center gap-2 group"
+              title="Salin email apratamafaris@gmail.com"
+            >
+              <span>apratamafaris@gmail.com</span>
+              <svg class="w-4 h-4 text-[#86868B] group-hover:text-[#1D1D1F] transition-colors" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Bingkai Foto Profil Bergaya Apple -->
+        <div class="reveal-item flex justify-center lg:justify-end">
+          <div class="w-full max-w-[340px] aspect-[4/5] rounded-[28px] bg-[#F5F5F7] border border-black/[0.06] shadow-[0_20px_48px_-16px_rgba(0,0,0,0.08)] overflow-hidden relative group">
+            <img
+              id="heroProfileImg"
+              src="assets/foto-faris.jpg"
+              alt="Faris Alghazi Pratama"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              onerror="showMediaFallback(this)"
+            />
+            <!-- Fallback Visual Bersih jika file lokal belum tersedia -->
+            <div class="media-fallback hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#F5F5F7]">
+              <div class="w-12 h-12 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#86868B] mb-3.5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                </svg>
+              </div>
+              <p class="text-[13px] font-medium text-[#1D1D1F] mb-1">Foto Profil Anda</p>
+              <code id="heroProfileFallbackPath" data-fallback-path class="text-[11px] text-[#86868B] bg-white px-3 py-1 rounded-full border border-black/[0.06]">
+                assets/foto-faris.jpg
+              </code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garis Pembatas Halus -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-black/[0.08]"></div>
+    </div>
+
+    <!-- =========================================================
+         3. BAGIAN PROFIL & RINGKASAN EKSEKUTIF (APPLE BENTO GRID)
+    ========================================================== -->
+    <section id="profil" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-14">
+      <div class="reveal-item mb-10">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#86868B] mb-2">Profil</p>
+        <h2 class="text-[30px] sm:text-[40px] font-bold tracking-apple-tight leading-[1.12] text-[#1D1D1F]">
+          Ringkasan &amp; Fokus Teknis.
+        </h2>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Kartu Besar: Ringkasan Profil Utama -->
+        <div class="reveal-item bento-card-static md:col-span-8 p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-4">
+              Tentang Saya
+            </span>
+            <p class="text-[17px] sm:text-[19px] leading-[1.62] text-[#1D1D1F] font-normal">
+              Siswa Teknik Komputer dan Jaringan (TKJ) dengan pengalaman Praktik Kerja Lapangan di PT INTENS. Memiliki ketertarikan pada IT Support, jaringan komputer, server, dan troubleshooting perangkat. Terbiasa menangani instalasi sistem operasi, upgrade perangkat, konfigurasi jaringan dasar, serta praktik virtualisasi. Telah menyelesaikan pelatihan Huawei HCIA-Datacom dan mengutamakan pemecahan masalah secara sistematis serta pembelajaran mandiri.
+            </p>
+          </div>
+          <div class="mt-8 pt-5 border-t border-black/[0.06] flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] text-[#424245]">Troubleshooting Sistematis</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] text-[#424245]">Instalasi &amp; Upgrade OS</span>
+            <span class="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] text-[#424245]">Virtualisasi &amp; Server</span>
+          </div>
+        </div>
+
+        <!-- Kartu Kanan: Huawei HCIA-Datacom -->
+        <div class="reveal-item bento-card md:col-span-4 p-7 sm:p-8 flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] mb-6">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1.5">Sertifikasi &amp; Pelatihan</p>
+            <h3 class="text-[20px] font-bold tracking-apple-tight text-[#1D1D1F] mb-2">
+              Huawei HCIA-Datacom
+            </h3>
+            <p class="text-[14px] leading-[1.55] text-[#424245]">
+              Pelatihan telah diselesaikan dengan pemahaman fondasi arsitektur jaringan dan komunikasi data.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kartu Bawah 1: Pengalaman Industri -->
+        <div class="reveal-item bento-card md:col-span-4 p-7 sm:p-8 flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] mb-6">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1.5">Pengalaman Industri</p>
+            <h3 class="text-[20px] font-bold tracking-apple-tight text-[#1D1D1F] mb-1.5">
+              PKL di PT INTENS
+            </h3>
+            <p class="text-[14px] leading-[1.55] text-[#424245]">
+              Dukungan teknis operasional, perangkat e-Voting, perawatan PC, server HPE ProLiant, &amp; jaringan LAN.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kartu Bawah 2: Kemampuan Bahasa -->
+        <div class="reveal-item bento-card md:col-span-4 p-7 sm:p-8 flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] mb-6">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1.5">Komunikasi Teknis</p>
+            <h3 class="text-[20px] font-bold tracking-apple-tight text-[#1D1D1F] mb-1.5">
+              Bahasa Inggris — B2
+            </h3>
+            <p class="text-[14px] leading-[1.55] text-[#424245]">
+              Upper-Intermediate (B2) untuk dokumentasi teknis, konfigurasi perangkat, dan komunikasi lintas tim.
+            </p>
+          </div>
+        </div>
+
+        <!-- Kartu Bawah 3: Pencapaian Kreatif -->
+        <div class="reveal-item bento-card md:col-span-4 p-7 sm:p-8 flex flex-col justify-between">
+          <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] mb-6">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1.5">Pencapaian &amp; Kolaborasi</p>
+            <h3 class="text-[20px] font-bold tracking-apple-tight text-[#1D1D1F] mb-1.5">
+              Juara 4 FLS3N
+            </h3>
+            <p class="text-[14px] leading-[1.55] text-[#424245]">
+              Kategori film pendek sebagai anggota tim produksi (Kameramen) dengan kolaborasi lintas peran.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garis Pembatas Halus -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-black/[0.08]"></div>
+    </div>
+
+    <!-- =========================================================
+         4. BAGIAN PENGALAMAN PRAKTIK KERJA (2 KOLOM + FOTO STACK PKL)
+    ========================================================== -->
+    <section id="pengalaman" class="py-20 sm:py-28 px-5 sm:px-8 max-w-[1140px] mx-auto scroll-mt-14">
+      <div class="reveal-item mb-12">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#86868B] mb-2">Pengalaman</p>
+        <h2 class="text-[30px] sm:text-[40px] font-bold tracking-apple-tight leading-[1.12] text-[#1D1D1F]">
+          Pengalaman Praktik Kerja.
+        </h2>
+      </div>
+
+      <!-- Layout 2 Kolom: Kartu PKL di Kiri & Kompilasi Foto Stack di Kanan -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] items-center gap-10 lg:gap-10">
+        <!-- Kolom Kiri: Kartu Editorial PKL PT INTENS -->
+        <article class="reveal-item bento-card-static p-7 sm:p-10">
+          <!-- Header Pengalaman -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-7 mb-8 border-b border-black/[0.08]">
+            <div>
+              <h3 class="text-[21px] sm:text-[25px] font-bold tracking-apple-tight text-[#1D1D1F]">
+                PT INTENS — Praktik Kerja Lapangan (PKL)
+              </h3>
+              <p class="text-[15px] text-[#424245] mt-1">
+                2026 | Tim Kreatif dan dukungan teknis operasional
+              </p>
+            </div>
+            <span class="self-start sm:self-center inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[12px] font-medium text-[#1D1D1F] shrink-0">
+              2026 • PKL
+            </span>
+          </div>
+
+          <!-- Daftar Tanggung Jawab Lengkap -->
+          <ul class="space-y-5">
+            <!-- Poin 1 -->
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center shrink-0 mt-0.5 text-[#1D1D1F]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                </svg>
+              </div>
+              <p class="text-[15px] sm:text-[16px] leading-[1.6] text-[#1D1D1F]">
+                Membantu persiapan dan demonstrasi sistem e-Voting, termasuk pengecekan All-in-One PC, smart-card reader, dan perangkat pendukung.
+              </p>
+            </li>
+
+            <!-- Poin 2 -->
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center shrink-0 mt-0.5 text-[#1D1D1F]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
+                </svg>
+              </div>
+              <p class="text-[15px] sm:text-[16px] leading-[1.6] text-[#1D1D1F]">
+                Melakukan upgrade dan perawatan All-in-One PC, meliputi penambahan RAM, pemeriksaan CMOS, instalasi ulang Windows, serta migrasi HDD ke SSD.
+              </p>
+            </li>
+
+            <!-- Poin 3 -->
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center shrink-0 mt-0.5 text-[#1D1D1F]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+                </svg>
+              </div>
+              <p class="text-[15px] sm:text-[16px] leading-[1.6] text-[#1D1D1F]">
+                Terlibat dalam pekerjaan server HPE ProLiant, pengenalan konfigurasi RAID/NIC, serta lingkungan virtualisasi VMware ESXi.
+              </p>
+            </li>
+
+            <!-- Poin 4 -->
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center shrink-0 mt-0.5 text-[#1D1D1F]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                </svg>
+              </div>
+              <p class="text-[15px] sm:text-[16px] leading-[1.6] text-[#1D1D1F]">
+                Melakukan pekerjaan jaringan dasar seperti crimping kabel LAN, pemasangan Wi-Fi repeater/access point, dan troubleshooting konektivitas.
+              </p>
+            </li>
+
+            <!-- Poin 5 -->
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center shrink-0 mt-0.5 text-[#1D1D1F]">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" />
+                </svg>
+              </div>
+              <p class="text-[15px] sm:text-[16px] leading-[1.6] text-[#1D1D1F]">
+                Mendukung dokumentasi kegiatan dan materi publikasi perusahaan sebagai bagian dari kolaborasi lintas tugas.
+              </p>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Kolom Kanan: Kompilasi Foto PKL Bertumpuk (Stacked Photo Compilation) -->
+        <div class="reveal-item flex flex-col items-center">
+          <div class="w-full max-w-[320px] px-4 sm:px-3">
+            <!-- Stage Tumpukan Kartu Foto 4:5 -->
+            <div
+              id="pklPhotoStack"
+              class="relative w-full aspect-[4/5] select-none touch-pan-y"
+              aria-label="Kompilasi foto kegiatan PKL PT INTENS"
+            >
+              <!-- Kartu foto PKL di-render secara dinamis via JS -->
+            </div>
+
+            <!-- Bar Kontrol Minimalis: Caption, Indikator Nomor & Tombol Panah Kiri/Kanan -->
+            <div class="mt-8 pt-4 border-t border-black/[0.08] flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 mb-0.5">
+                  <span id="pklCounter" class="text-[11px] font-semibold tracking-[0.06em] text-[#86868B] uppercase">
+                    01 / 04
+                  </span>
+                </div>
+                <p id="pklCaption" class="text-[13px] font-medium text-[#1D1D1F] truncate">
+                  Dokumentasi Kegiatan PKL
+                </p>
+              </div>
+
+              <!-- Tombol Panah Kecil Minimalis -->
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  id="pklPrevBtn"
+                  type="button"
+                  aria-label="Foto PKL sebelumnya"
+                  class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] transition-all active:scale-95"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                  </svg>
+                </button>
+                <button
+                  id="pklNextBtn"
+                  type="button"
+                  aria-label="Foto PKL berikutnya"
+                  class="w-8 h-8 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] border border-black/[0.08] flex items-center justify-center text-[#1D1D1F] transition-all active:scale-95"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garis Pembatas Halus -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-black/[0.08]"></div>
+    </div>
+
+    <!-- =========================================================
+         5. BAGIAN PROYEK DAN PRAKTIK TEKNIS
+    ========================================================== -->
+    <section id="proyek" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-14">
+      <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#86868B] mb-2">Laboratorium &amp; Praktik</p>
+          <h2 class="text-[30px] sm:text-[40px] font-bold tracking-apple-tight leading-[1.12] text-[#1D1D1F]">
+            Proyek &amp; Praktik Teknis.
+          </h2>
+        </div>
+
+        <!-- Apple Segmented Control Filter -->
+        <div class="overflow-x-auto no-scrollbar -mx-5 px-5 md:mx-0 md:px-0">
+          <div role="tablist" aria-label="Filter Kategori Proyek" class="segmented-container inline-flex items-center gap-1 whitespace-nowrap">
+            <button type="button" role="tab" aria-selected="true" data-filter="semua" class="segmented-btn active px-4 py-1.5 text-[13px] font-medium">
+              Semua (6)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="jaringan" class="segmented-btn px-4 py-1.5 text-[13px] font-medium">
+              Jaringan
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="server" class="segmented-btn px-4 py-1.5 text-[13px] font-medium">
+              Server &amp; Virtualisasi
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="sistem" class="segmented-btn px-4 py-1.5 text-[13px] font-medium">
+              Sistem &amp; Troubleshooting
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Proyek -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Kartu proyek akan di-render melalui JavaScript -->
+      </div>
+    </section>
+
+    <!-- Garis Pembatas Halus -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-black/[0.08]"></div>
+    </div>
+
+    <!-- =========================================================
+         6. BAGIAN KOMPETENSI TEKNIS (4 KARTU KATEGORI NETRAL)
+    ========================================================== -->
+    <section id="kompetensi" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-14">
+      <div class="reveal-item mb-10">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#86868B] mb-2">Keahlian</p>
+        <h2 class="text-[30px] sm:text-[40px] font-bold tracking-apple-tight leading-[1.12] text-[#1D1D1F]">
+          Kompetensi Teknis.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Kategori 1: Jaringan -->
+        <div class="reveal-item bento-card-static p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+              </svg>
+            </div>
+            <h3 class="text-[19px] font-bold tracking-apple-tight text-[#1D1D1F]">Jaringan</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">TCP/IP</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">IPv4</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Subnetting dasar</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">MikroTik</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">WLAN</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">VLAN</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Inter-VLAN</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Routing</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Crimping kabel LAN</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Troubleshooting</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Nmap (praktik dasar)</span>
+          </div>
+        </div>
+
+        <!-- Kategori 2: Sistem dan Server -->
+        <div class="reveal-item bento-card-static p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 17.25v-.228a4.5 4.5 0 00-.12-1.03l-2.268-9.64a3.375 3.375 0 00-3.285-2.602H7.923a3.375 3.375 0 00-3.285 2.602l-2.268 9.64a4.5 4.5 0 00-.12 1.03v.228m19.5 0a3 3 0 01-3 3H5.25a3 3 0 01-3-3m19.5 0a3 3 0 00-3-3H5.25a3 3 0 00-3 3m16.5 0h.008v.008h-.008v-.008zm-3 0h.008v.008h-.008v-.008z" />
+              </svg>
+            </div>
+            <h3 class="text-[19px] font-bold tracking-apple-tight text-[#1D1D1F]">Sistem dan Server</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Windows</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Debian Linux</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Linux Mint</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Windows Server (dasar)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">DHCP Server</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">VMware</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">VMware ESXi (dasar)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Apache (rencana/praktik)</span>
+          </div>
+        </div>
+
+        <!-- Kategori 3: Hardware -->
+        <div class="reveal-item bento-card-static p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
+              </svg>
+            </div>
+            <h3 class="text-[19px] font-bold tracking-apple-tight text-[#1D1D1F]">Hardware</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">PC dan All-in-One PC</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Upgrade RAM/SSD</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Migrasi HDD ke SSD</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Instalasi ulang OS</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Pengecekan perangkat</span>
+          </div>
+        </div>
+
+        <!-- Kategori 4: Tools -->
+        <div class="reveal-item bento-card-static p-7 sm:p-8">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-9 h-9 rounded-xl bg-white border border-black/[0.08] flex items-center justify-center text-[#1D1D1F]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+              </svg>
+            </div>
+            <h3 class="text-[19px] font-bold tracking-apple-tight text-[#1D1D1F]">Tools</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Cisco Packet Tracer</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">MikroTik/WinBox</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">VMware</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Wireshark</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">TShark</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">Nmap</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] text-[#1D1D1F]">ngrok (praktik/rencana)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garis Pembatas Halus -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-black/[0.08]"></div>
+    </div>
+
+    <!-- =========================================================
+         7. BAGIAN PENDIDIKAN, PELATIHAN, BAHASA & PENCAPAIAN
+    ========================================================== -->
+    <section id="pendidikan" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-14">
+      <div class="reveal-item mb-10">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#86868B] mb-2">Latar Belakang</p>
+        <h2 class="text-[30px] sm:text-[40px] font-bold tracking-apple-tight leading-[1.12] text-[#1D1D1F]">
+          Pendidikan &amp; Pencapaian.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        <!-- Kartu Pendidikan -->
+        <div class="reveal-item bento-card-static md:col-span-6 p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] font-medium text-[#424245] mb-5">
+              2024 - Sekarang
+            </span>
+            <h3 class="text-[22px] font-bold tracking-apple-tight text-[#1D1D1F] mb-2">
+              SMK Handayani Banjaran
+            </h3>
+            <p class="text-[16px] font-medium text-[#424245]">
+              Teknik Komputer dan Jaringan (TKJ)
+            </p>
+          </div>
+          <p class="text-[14px] leading-[1.6] text-[#86868B] mt-6 pt-5 border-t border-black/[0.06]">
+            Fokus pembelajaran pada administrasi infrastruktur jaringan, sistem operasi server, serta pemeliharaan dan perbaikan perangkat keras komputer.
+          </p>
+        </div>
+
+        <!-- Kartu Pelatihan, Bahasa & Pencapaian -->
+        <div class="reveal-item bento-card-static md:col-span-6 p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] font-medium text-[#424245] mb-5">
+              Pelatihan, Bahasa &amp; Pencapaian
+            </span>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1D1D1F] mt-2 shrink-0"></span>
+                <div>
+                  <p class="text-[15px] font-semibold text-[#1D1D1F]">Huawei HCIA-Datacom</p>
+                  <p class="text-[14px] text-[#424245]">Pelatihan telah diselesaikan.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1D1D1F] mt-2 shrink-0"></span>
+                <div>
+                  <p class="text-[15px] font-semibold text-[#1D1D1F]">Bahasa Inggris: Upper-Intermediate (B2)</p>
+                  <p class="text-[14px] text-[#424245]">Kemampuan membaca dokumentasi teknis dan berkomunikasi efektif.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1D1D1F] mt-2 shrink-0"></span>
+                <div>
+                  <p class="text-[15px] font-semibold text-[#1D1D1F]">Juara 4 FLS3N</p>
+                  <p class="text-[14px] text-[#424245]">Kategori film pendek sebagai anggota tim produksi (5 orang).</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garis Pembatas Halus -->
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="h-px bg-black/[0.08]"></div>
+    </div>
+
+    <!-- =========================================================
+         8. BAGIAN KONTAK & FOOTER MINIMALIS
+    ========================================================== -->
+    <section id="kontak" class="py-20 sm:py-28 px-5 sm:px-8 max-w-5xl mx-auto scroll-mt-14">
+      <div class="reveal-item max-w-2xl mb-12">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#86868B] mb-2">Kontak</p>
+        <h2 class="text-[32px] sm:text-[44px] font-bold tracking-apple-tight leading-[1.1] text-[#1D1D1F] mb-4">
+          Mari terhubung.
+        </h2>
+        <p class="text-[16px] sm:text-[18px] leading-[1.55] text-[#424245]">
+          Terbuka untuk kesempatan kerja, magang lanjutan, maupun diskusi teknis seputar IT Support, administrasi jaringan, dan pengelolaan server.
+        </p>
+      </div>
+
+      <!-- Grid Kartu Kontak Interaktif -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Email -->
+        <div class="reveal-item bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1">Email</p>
+            <p class="text-[18px] sm:text-[20px] font-semibold text-[#1D1D1F] break-all">apratamafaris@gmail.com</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="mailto:apratamafaris@gmail.com" class="btn-apple-primary px-4 py-2 text-[13px] font-medium">
+              Kirim Email
+            </a>
+            <button
+              type="button"
+              onclick="copyToClipboard('apratamafaris@gmail.com', 'Email berhasil disalin')"
+              class="btn-apple-secondary px-4 py-2 text-[13px] font-medium"
+            >
+              Salin Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Telepon / WhatsApp -->
+        <div class="reveal-item bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1">Telepon / WhatsApp</p>
+            <p class="text-[18px] sm:text-[20px] font-semibold text-[#1D1D1F]">+62 895 6077 70605</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://wa.me/62895607770605"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-apple-primary px-4 py-2 text-[13px] font-medium"
+            >
+              Chat WhatsApp
+            </a>
+            <button
+              type="button"
+              onclick="copyToClipboard('+62 895 6077 70605', 'Nomor telepon berhasil disalin')"
+              class="btn-apple-secondary px-4 py-2 text-[13px] font-medium"
+            >
+              Salin Nomor
+            </button>
+          </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="reveal-item bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1">LinkedIn</p>
+            <p class="text-[18px] sm:text-[20px] font-semibold text-[#1D1D1F]">Faris Alghazi.P</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://www.linkedin.com/search/results/all/?keywords=Faris%20Alghazi.P"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-apple-primary px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5"
+            >
+              <span>Buka LinkedIn</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              onclick="copyToClipboard('Faris Alghazi.P', 'Nama LinkedIn berhasil disalin')"
+              class="btn-apple-secondary px-4 py-2 text-[13px] font-medium"
+            >
+              Salin Nama
+            </button>
+          </div>
+        </div>
+
+        <!-- Lokasi -->
+        <div class="reveal-item bento-card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-1">Lokasi</p>
+            <p class="text-[18px] sm:text-[20px] font-semibold text-[#1D1D1F]">Banjaran, Kabupaten Bandung</p>
+            <p class="text-[14px] text-[#424245] mt-0.5">Jawa Barat, Indonesia</p>
+          </div>
+          <div class="flex items-center gap-2 text-[13px] text-[#86868B]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>Tersedia untuk penempatan on-site &amp; hybrid</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Minimalis Apple -->
+  <footer class="bg-[#F5F5F7] border-t border-black/[0.08] py-10 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-[#86868B]">
+      <p>© 2026 Faris Alghazi Pratama. Hak cipta dilindungi.</p>
+      <div class="flex items-center gap-6">
+        <span>IT Support • Network &amp; Systems</span>
+        <a href="#beranda" class="text-[#424245] hover:text-[#1D1D1F] transition-colors">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DETAIL PROYEK (APPLE CLEAN DIALOG + FOTO FADE ATAS)
+  ========================================================== -->
+  <div
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+  >
+    <div class="modal-panel bg-white border border-black/[0.08] rounded-[28px] max-w-xl w-full shadow-2xl relative overflow-hidden">
+      <!-- Tombol Tutup Frosted-Glass tetap jelas di pojok kanan atas -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Tutup detail proyek"
+        class="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-black/[0.1] shadow-sm flex items-center justify-center text-[#1D1D1F] transition-all"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Area Scrollable dalam Modal -->
+      <div class="max-h-[90vh] overflow-y-auto">
+        <!-- Area Foto Kegiatan Full-Bleed di Bagian Atas Modal dengan Efek Fade ke Bawah -->
+        <div class="relative w-full h-[240px] bg-[#F5F5F7] overflow-hidden select-none">
+          <div class="modal-image-fade w-full h-full relative">
+            <img
+              id="modalProjectImg"
+              src=""
+              alt=""
+              class="w-full h-full object-cover object-center"
+              onerror="showMediaFallback(this)"
+            />
+            <!-- Fallback Visual Netral jika file foto proyek belum ditambahkan -->
+            <div class="media-fallback hidden w-full h-full flex flex-col items-center justify-center px-6 pb-8 text-center bg-[#F5F5F7]">
+              <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center text-[#86868B] mb-2.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                </svg>
+              </div>
+              <p class="text-[12px] font-medium text-[#424245] mb-1">Foto Dokumentasi Proyek</p>
+              <code id="modalFallbackPath" data-fallback-path class="text-[11px] text-[#86868B] bg-white px-3 py-0.5 rounded-full border border-black/[0.06]">
+                assets/proyek-nmap.jpg
+              </code>
+            </div>
+          </div>
+          <!-- Overlay Gradasi Putih Lembut Menuju Konten Modal di Bawah -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent via-white/75 to-white"></div>
+        </div>
+
+        <!-- Konten Detail Proyek -->
+        <div class="px-7 pb-8 sm:px-9 sm:pb-9 -mt-8 relative z-10">
+          <!-- Label Kategori Modal -->
+          <span id="modalCategory" class="inline-flex items-center px-3 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.08] text-[12px] font-medium text-[#424245] mb-4">
+            Kategori
+          </span>
+
+          <!-- Judul Proyek -->
+          <h3 id="modalTitle" class="text-[24px] sm:text-[28px] font-bold tracking-apple-tight leading-[1.18] text-[#1D1D1F] mb-4">
+            Judul Proyek
+          </h3>
+
+          <!-- Deskripsi Utama -->
+          <p id="modalDescription" class="text-[15px] sm:text-[16px] leading-[1.65] text-[#424245] mb-6">
+            Deskripsi proyek.
+          </p>
+
+          <!-- Detail Cakupan Praktik -->
+          <div class="bg-[#F5F5F7] border border-black/[0.08] rounded-2xl p-5 mb-6">
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-3">
+              Cakupan Praktik &amp; Pembelajaran
+            </p>
+            <ul id="modalHighlights" class="space-y-2.5 text-[14px] text-[#1D1D1F]">
+              <!-- Diisi via JS -->
+            </ul>
+          </div>
+
+          <!-- Tools & Teknologi -->
+          <div>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#86868B] mb-2.5">
+              Perangkat &amp; Tools Terkait
+            </p>
+            <div id="modalTools" class="flex flex-wrap gap-2">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION HALUS
+  ========================================================== -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="bg-[#1D1D1F] text-white px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5 text-[13px] font-medium">
+      <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+      </svg>
+      <span id="toastMessage">Berhasil disalin</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERAKTIVITAS & KONFIGURASI MEDIA NETLIFY
+  ========================================================== -->
+    <script src="js/main.js"></script>
+</body>
+</html>
