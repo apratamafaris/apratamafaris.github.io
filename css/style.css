@@ -1,3 +1,5 @@
+:root { color-scheme: dark; }
+
 /* Penegakan konsistensi font Helvetica di seluruh dokumen */
     *, *::before, *::after {
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
@@ -6,23 +8,23 @@
     }
 
     body {
-      background-color: #FFFFFF;
-      color: #1D1D1F;
+      background-color: #0A0A0C;
+      color: #F5F5F7;
       overflow-x: hidden;
     }
 
     /* Sticky Frosted Glass Header khas Apple */
     .apple-glass-nav {
-      background-color: rgba(255, 255, 255, 0.82);
+      background-color: rgba(10, 10, 12, 0.78);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     }
 
     /* Kartu Bento Netral dengan transisi halus */
     .bento-card {
-      background-color: #F5F5F7;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 24px;
       transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
                   transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
@@ -31,28 +33,28 @@
     }
 
     .bento-card:hover {
-      background-color: #EFEFF2;
-      border-color: rgba(0, 0, 0, 0.14);
+      background-color: #232326;
+      border-color: rgba(255, 255, 255, 0.20);
       transform: translateY(-2px);
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
     }
 
     .bento-card-static {
-      background-color: #F5F5F7;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 24px;
     }
 
     /* Tombol Pill khas Apple */
     .btn-apple-primary {
-      background-color: #1D1D1F;
-      color: #FFFFFF;
+      background-color: #F5F5F7;
+      color: #1D1D1F;
       border-radius: 980px;
       transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .btn-apple-primary:hover {
-      background-color: #333336;
+      background-color: #D2D2D7;
       transform: scale(1.015);
     }
 
@@ -62,15 +64,15 @@
 
     .btn-apple-secondary {
       background-color: transparent;
-      color: #1D1D1F;
-      border: 1px solid #D2D2D7;
+      color: #F5F5F7;
+      border: 1px solid #48484A;
       border-radius: 980px;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .btn-apple-secondary:hover {
-      background-color: #F5F5F7;
-      border-color: #86868B;
+      background-color: #1C1C1E;
+      border-color: #8E8E93;
       transform: scale(1.015);
     }
 
@@ -93,8 +95,8 @@
 
     /* Segmented Control Pill khas Apple */
     .segmented-container {
-      background-color: #F5F5F7;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #1C1C1E;
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 980px;
       padding: 4px;
     }
@@ -105,22 +107,22 @@
     }
 
     .segmented-btn.active {
-      background-color: #FFFFFF;
-      color: #1D1D1F;
+      background-color: #3A3A3C;
+      color: #F5F5F7;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
     }
 
     .segmented-btn:not(.active) {
-      color: #424245;
+      color: #C7C7CC;
     }
 
     .segmented-btn:not(.active):hover {
-      color: #1D1D1F;
+      color: #FFFFFF;
     }
 
     /* Modal Backdrop */
     .modal-backdrop {
-      background-color: rgba(29, 29, 31, 0.38);
+      background-color: rgba(0, 0, 0, 0.68);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       opacity: 0;
