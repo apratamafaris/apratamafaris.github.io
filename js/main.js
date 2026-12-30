@@ -1,3 +1,10 @@
+/**
+     * =========================================================================
+     * KONFIGURASI MEDIA & FOTO PORTFOLIO (SIAP HOSTING NETLIFY)
+     * Letakkan folder "assets/" sejajar dengan file "index.html", lalu isi
+     * dengan file foto sesuai daftar path di bawah ini.
+     * =========================================================================
+     */
     const PORTFOLIO_MEDIA = {
       // 1. Foto Profil Utama pada Hero Section (disarankan rasio portrait 4:5)
       profilePhoto: "assets/foto-faris.jpg",
